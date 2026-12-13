@@ -1,0 +1,17 @@
+### A road problem report submitted by a citizen.
+class: RoadReport
+table: road_report
+fields:
+  ### Category of the road issue (e.g., Pothole, Broken Road).
+  category: String
+  ### Locality or area name where the issue is located.
+  locality: String
+  ### Short description of the road problem.
+  description: String
+  ### Current status of the report (defaults to "Reported").
+  status: String
+  ### Timestamp when the report was submitted.
+  createdAt: DateTime
+indexes:
+  road_report_created_at_idx:
+    fields: createdAt

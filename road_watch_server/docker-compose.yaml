@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: road_watch
+      POSTGRES_PASSWORD: "uIkEFQ74MsGnjvGkIZQ1eeLyGGuKctuJ"
+    volumes:
+      - road_watch_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: road_watch_test
+      POSTGRES_PASSWORD: "oVIZZgJj8kHCL-QNmRWtqlcd3-b_hAOz"
+    volumes:
+      - road_watch_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  road_watch_data:
+  road_watch_test_data:
